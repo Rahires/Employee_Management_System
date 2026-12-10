@@ -1,0 +1,9 @@
+hr{
+    background-color: red;
+}
+button:hover{
+    background-color: red;
+    color: black;
+    transform: scale(0.3ms);
+    transition: 0.3ms;
+}
