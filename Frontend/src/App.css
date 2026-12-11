@@ -1,9 +1,254 @@
-hr{
-    background-color: red;
+
+/* Universal Horizontal Rule */
+hr {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 24px 0;
+    padding: 0;
+    border: 0;
+    background-color: #e5e7eb;
+    box-sizing: border-box;
 }
-button:hover{
-    background-color: red;
+
+/* Optional: Dark Mode */
+@media (prefers-color-scheme: dark) {
+    hr {
+        background-color: #374151;
+    }
+}
+
+/* Universal Heading Styling */
+h1, h2, h3, h4, h5, h6 {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111827;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Individual Heading Sizes */
+h1 {
+    font-size: 2.25rem;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 1.875rem;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.125rem;
+}
+
+h6 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Responsive Headings */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.875rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    h4 {
+        font-size: 1.125rem;
+    }
+
+    h5 {
+        font-size: 1rem;
+    }
+
+    h6 {
+        font-size: 0.875rem;
+    }
+}
+
+table{
+    background-color: white;
     color: black;
-    transform: scale(0.3ms);
-    transition: 0.3ms;
+    text-align: center;
+}
+
+/* Universal Form Styling */
+form {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Inputs, Selects and Textareas */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111827;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus Effect */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Textarea */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+button,
+input[type="submit"],
+input[type="button"] {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: #1d4ed8;
+}
+
+/* Disabled Fields */
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    form {
+        padding: 18px;
+        margin: 10px auto;
+    }
+}
+
+/* Profile Card */
+.profile-card {
+    width: 100%;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #374151;
+    text-align: left;
+}
+
+/* Card Heading */
+.profile-card h2 {
+    margin: 0 0 20px;
+    color: #111827;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Employee Name */
+.profile-card h3 {
+    margin-bottom: 15px;
+    color: #2563eb;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Horizontal Line */
+.profile-card hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 15px 0;
+}
+
+/* Employee Details */
+.profile-card p {
+    margin: 12px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.profile-card p:last-child {
+    border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .profile-card {
+        width: calc(100% - 30px);
+        padding: 18px;
+    }
+
+    .profile-card h2 {
+        font-size: 21px;
+    }
 }

@@ -9,7 +9,7 @@ const Dashboard = () => {
     const [employee,setEmployee]=useState([])
 
     //State for user
-    let User=localStorage.getItem("User")
+    let User=JSON.parse(localStorage.getItem("User"))
 
     //State for handle add
     const[ref,setRef]=useState(0)
@@ -20,16 +20,24 @@ const Dashboard = () => {
     //State for Navigate
     let Navigate=useNavigate()
 
+    //State for User_Data
+    let User_Data=JSON.parse(localStorage.getItem("User_Data"))
+    console.log(User_Data)
+
     //Form Function
     async function Form(e)
     {
         e.preventDefault()
+        if (User=="admin") {
         if (obj.id) {
             await axios.put(`http://127.0.0.1:8000/Api/v1/Employee/${obj.id}/`,obj)
             setRef(ref+1)
         } else {            
             await axios.post('http://127.0.0.1:8000/Api/v1/Employee/',obj)
             setRef(ref+1)
+        }
+        } else {
+            alert("Only Admin Can able to Add & Edit Employee Details")
         }
         setRef(ref+1)
         setObj({Name:'',Position:'',City:'',Salary:'',Mob:'',Email:''})
@@ -60,8 +68,13 @@ const Dashboard = () => {
     //Delete Function
     async function Delete(id)
     {
+        console.log(User)
+        if (User=='admin') {
         await axios.delete(`http://127.0.0.1:8000/Api/v1/Employee/${id}/`)
         LoadEmployee()
+        } else {
+            alert("Only Admin Can able to Delete Employee !...")    
+        }
     }
 
     //Edit Function
@@ -77,10 +90,8 @@ const Dashboard = () => {
     }
 
     return (
-        <>      
-            <h3>{User}</h3>  
+        <>   
             <center>
-                <hr />
                 <h2 style={{backgroundColor:'cornflowerblue',color:'black'}}>Employee Dashboard</h2>
                 <hr />
                 <table border={1} style={{borderCollapse:'collapse',textAlign:'center'}}>

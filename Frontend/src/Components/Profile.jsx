@@ -1,47 +1,69 @@
+
 import React from 'react'
-import Logout from './Logout'
 import { useNavigate, useParams } from 'react-router-dom'
+import Logout from './Logout'
 
 const Profile = () => {
 
-  //State for id 
-  let {id}=useParams()
+    // Get ID
+    let { id } = useParams()
 
-  //State for Employee
-  let Employee=JSON.parse(localStorage.getItem("Employee"))
+    // Get Employee
+    let Employee = JSON.parse(localStorage.getItem("Employee")) || []
 
-  let EmployeeFound=Employee.find((e)=>e.id==id)
+    // Find Employee
+    let EmployeeFound = Employee.find((e) => e.id == id)
 
-  //State for Navigate
-  let Navigate=useNavigate()
+    // Navigate
+    let Navigate = useNavigate()
 
-  return (
-    <>
-    <center>
-      <hr />
-      <h2 style={{backgroundColor:'cornflowerblue',color:'black'}}>Welcome To Employee Profile !...</h2>
-      <hr />
-      <h3>
-        Employee ID :{id}
-        <br />
-        Employee Name :{EmployeeFound.Name}
-        <br />
-        Employee Position :{EmployeeFound.Position}
-        <br />
-        Employee City :{EmployeeFound.City}
-        <br />
-        Employee Salary :{EmployeeFound.Salary}
-        <br />
-        Employee Email :{EmployeeFound.Email}
-        <br />
-        Employee Mobile No :{EmployeeFound.Mob}
-      </h3>
-      <hr />
-      <button onClick={()=>Navigate('/Dashboard')}>Back To Dashboard</button>
-      <hr />
-    </center>
-    </>
-  )
+    return (
+        <>
+            <center>
+                <button onClick={() => Navigate('/Dashboard')}>
+                    Back To Dashboard
+                </button>
+            </center>
+            <hr />
+            <center>
+                {EmployeeFound ? (
+
+                    <div className='profile-card'>
+
+                        <h2>Employee Profile</h2>
+
+                        <div>
+                            <h3>{EmployeeFound.name}</h3>
+
+                            <p><b>Employee ID:</b> {EmployeeFound.id}</p>
+
+                            <p><b>Employee Name:</b> {EmployeeFound.Name}</p>
+
+                            <p><b>Position:</b> {EmployeeFound.Position}</p>
+
+                            <p><b>City:</b> {EmployeeFound.City}</p>
+
+                            <p><b>Salary:</b> ₹{EmployeeFound.Salary}</p>
+
+                            <p><b>Email:</b> {EmployeeFound.Email}</p>
+
+                            <p><b>Mobile No:</b> {EmployeeFound.Mob}</p>
+
+                        </div>
+
+                    </div>
+
+                ) : (
+
+                    <h3>Employee Not Found!</h3>
+
+                )}
+                <hr />
+                <Logout/>
+                <hr />
+            </center>
+        </>
+    )
 }
 
 export default Profile

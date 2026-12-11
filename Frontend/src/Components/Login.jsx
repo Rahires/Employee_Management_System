@@ -13,7 +13,7 @@ const Login = () => {
     let Signup=useNavigate()
     
     //State for User
-    let User=localStorage.getItem("User") 
+    let User=JSON.parse(localStorage.getItem("User"))
 
     //Form Function 
     async function Form(e)
@@ -21,6 +21,7 @@ const Login = () => {
         e.preventDefault()
         let {data}=await axios.post(`http://127.0.0.1:8000/Api/users/Login/`,obj)
         localStorage.setItem("User",JSON.stringify(data.username))
+        localStorage.setItem("User_Data",JSON.stringify(data))
         setObj({username:'',password:''})
     }
 

@@ -10,9 +10,7 @@ import Profile from './Components/Profile'
 const App = () => {
   return (
     <>
-      <hr />
       <h1 style={{ backgroundColor: 'cornflowerblue', color: 'black' }}>Welcome To Employee Management System !....</h1>
-      <hr />
       <Routes>
         <Route path='/' element={<Login />}></Route>
         <Route path='/Signup' element={<Signup />}></Route>
